@@ -627,9 +627,24 @@ class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
 
 
+def keepalive_ping_loop():
+    """Ping external /health endpoint every 9 minutes to prevent Render free-tier sleep."""
+    time.sleep(30)
+    while True:
+        try:
+            req = urllib.request.Request(f"{APP_URL}/health", headers={"User-Agent": "keepalive-ping"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                r.read()
+        except Exception:
+            pass
+        time.sleep(540)
+
+
 if __name__ == "__main__":
     t = threading.Thread(target=bot_polling_loop, daemon=True)
     t.start()
+    kp = threading.Thread(target=keepalive_ping_loop, daemon=True)
+    kp.start()
     print(f"TISHA STORE server running on http://0.0.0.0:{PORT} (APP_URL={APP_URL})")
     with ReusableTCPServer(("0.0.0.0", PORT), AppHandler) as httpd:
         httpd.serve_forever()
