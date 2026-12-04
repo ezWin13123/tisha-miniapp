@@ -22,7 +22,7 @@ APP_URL = (
     or "https://tisha-miniapp.onrender.com"
 ).rstrip("/")
 
-DEFAULT_BOT_TOKEN = ""
+DEFAULT_BOT_TOKEN = "9298374275:AAEsIWFMz2-HE9BRBdZzTS-tUhn6tXly9NM"
 ALWAYS_ADMIN_ID = "1788563985"
 DB_LOCK = threading.Lock()
 
