@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Управление · TISHA STORE</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .stat-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .main-mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 40px;
+    }
+    .order-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .order-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .st-Новый { background: #fee2e2; color: #b91c1c; }
+    .st-В_работе { background: #ffedd5; color: #c2410c; }
+    .st-Отправлен { background: #dbeafe; color: #1d4ed8; }
+    .st-Выполнен { background: #dcfce7; color: #15803d; }
+    .st-Отменён { background: #f3f4f6; color: #4b5563; }
+
+    .order-items {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .order-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .status-select {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: var(--white);
+    }
+    .upload-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .upload-preview-grid img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .admin-prod-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .admin-prod-row img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .preview-thumb-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .preview-thumb-del {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .chart-edit-row {
+      display: grid;
+      grid-template-columns: 0.8fr 1fr 1fr 1fr 1.2fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .chart-edit-row input {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-size: 0.78rem;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/avatar.jpg" alt="TISHA STORE" class="brand-logo" />
+        <span>
+          <span class="brand-name">TISHA · УПРАВЛЕНИЕ</span>
+          <span class="brand-sub">Заказы и каталог товаров</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-dark btn-sm">← В магазин</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-mode-tabs">
+      <button class="tab-btn active" id="modeOrdersBtn">📦 Заказы</button>
+      <button class="tab-btn" id="modeProductsBtn">👕 Товары (+ Добавить)</button>
+      <button class="tab-btn" id="modeSettingsBtn">🤖 Бот</button>
+    </div>
+
+    <!-- SECTION: ORDERS -->
+    <div id="ordersSection">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="controls-bar">
+        <div class="tabs" id="statusTabs"></div>
+        <div class="search-box">
+          <input type="search" id="adminSearch" placeholder="Поиск по №, имени, @username..." />
+        </div>
+      </div>
+      <div class="orders-list" id="ordersList"></div>
+    </div>
+
+    <!-- SECTION: PRODUCTS -->
+    <div id="productsSection" style="display:none;">
+      <section class="order-card" style="margin-bottom:16px;" id="prodFormCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h3 class="font-display" style="font-size:1.15rem;" id="prodFormTitle">Добавить новый товар</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="cancelEditBtn" style="display:none;">Отмена</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+          <div class="form-group">
+            <label>Название товара *</label>
+            <input type="text" id="prodTitle" placeholder="Например: Свитшот C.P. Company" />
+          </div>
+          <div class="form-group">
+            <label>Категория</label>
+            <select id="prodCategory">
+              <option value="Кроссовки">Кроссовки</option>
+              <option value="Одежда">Одежда</option>
+              <option value="Боксы">Боксы</option>
+              <option value="Аксессуары">Аксессуары</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Цена (₽) *</label>
+            <input type="number" id="prodPrice" placeholder="10490" />
+          </div>
+          <div class="form-group">
+            <label>Бейдж (необязательно)</label>
+            <input type="text" id="prodBadge" placeholder="ОРИГИНАЛ / ХИТ / NEW" value="ОРИГИНАЛ" />
+          </div>
+          <div class="form-group">
+            <label>Размеры в наличии (через запятую)</label>
+            <input type="text" id="prodSizes" value="S, M, L, XL" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Краткое описание</label>
+          <textarea id="prodDesc" rows="2" placeholder="Состояние, оригинал, особенности модели..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Материал и уход</label>
+          <input type="text" id="prodMaterial" placeholder="100% хлопок / Замша и текстиль..." />
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label>📏 Размерная сетка (таблица замеров / см / EU)</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" id="syncChartBtn">Из размеров</button>
+              <button type="button" class="btn btn-outline btn-sm" id="addChartRowBtn">+ Строка</button>
+            </div>
+          </div>
+          <div id="chartEditorRows"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Фотографии товара (можно выбрать сразу несколько ракурсов)</label>
+          <input type="file" id="prodImages" accept="image/*" multiple />
+          <div class="upload-preview-grid" id="prodPreviewGrid"></div>
+        </div>
+        <button class="btn btn-red" id="saveProdBtn">Добавить товар в магазин</button>
+      </section>
+
+      <h3 class="font-display" style="font-size:1.15rem;margin-bottom:10px;">Текущие товары в магазине</h3>
+      <div class="orders-list" id="adminProductsList"></div>
+    </div>
+
+    <!-- SECTION: BOT SETTINGS -->
+    <div id="settingsSection" style="display:none;">
+      <section class="order-card">
+        <div class="order-top" style="padding-bottom:8px;">
+          <div>
+            <span class="font-display" style="font-size:1.1rem;">🤖 Уведомления в Telegram</span>
+            <div style="font-size:0.78rem;color:var(--muted);">Твой ID <code>1788563985</code> всегда добавлен как главный админ.</div>
+          </div>
+          <span id="tgStatusBadge" class="status-badge st-Новый">Проверка...</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+          <div class="form-group">
+            <label>Bot Token (от @BotFather)</label>
+            <input type="password" id="botTokenInput" placeholder="123456:ABC-DEF..." />
+          </div>
+          <div class="form-group">
+            <label>Дополнительные Admin Chat ID (через запятую)</label>
+            <input type="text" id="adminChatInput" placeholder="1788563985" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-dark btn-sm" id="saveTgBtn">Сохранить настройки</button>
+          <button class="btn btn-outline btn-sm" id="testTgBtn">Отправить тест в ТГ</button>
+          <button class="btn btn-outline btn-sm" id="addDemoBtn">+ Тест-заказ</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
