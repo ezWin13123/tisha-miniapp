@@ -311,7 +311,6 @@ def bot_polling_loop():
                     if txt.startswith("/start") or txt.startswith("/admin"):
                         buttons = [
                             [{"text": "🛍 Открыть магазин TISHA STORE", "web_app": {"url": APP_URL}}],
-                            [{"text": "🌐 Открыть на весь экран (для ПК)", "url": APP_URL}],
                         ]
                         if is_admin:
                             buttons.append([
